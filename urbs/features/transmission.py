@@ -124,9 +124,9 @@ def add_transmission_dc(m):
         tra_tuples.append(key)
     for key in m.transmission_dc_dict['reactance']:
         tra_tuples_dc.append(key)
-    tra_tuples_tp = tra_tuples - tra_tuples_dc
+    tra_tuples_tp = [item for item in tra_tuples if item not in tra_tuples_dc]
     tra_tuples_dc = remove_duplicate_transmission(tra_tuples_dc)
-    tra_tuples = tra_tuples_dc | tra_tuples_tp
+    tra_tuples = tra_tuples_dc + tra_tuples_tp
 
     # tranmission (e.g. hvac, hvdc, pipeline...)
     indexlist = list()
@@ -442,7 +442,7 @@ def specific_transmission_cost(m, stf, sit, sit_, tra, com, cost_type):
                                          m.transmission_dict['var-cost'][stf, sit, sit_, tra, com] *
                                          m.transmission_dict['cost_factor'][stf, sit, sit_, tra, com]
                                          for tm in m.tm) + \
-                                     (m.e_tra_abs[tm, stf, sit, sit_, tra, com] * m.weight *
+                                     sum(m.e_tra_abs[tm, stf, sit, sit_, tra, com] * m.weight *
                                       m.transmission_dict['var-cost'][stf, sit, sit_, tra, com] *
                                       m.transmission_dict['cost_factor'][stf, sit, sit_, tra, com]
                                       for tm in m.tm)

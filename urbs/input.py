@@ -211,6 +211,7 @@ def read_config(config, year):
                                           ['eff', 'inv-cost', 'fix-cost', 'var-cost', 'inst-cap', 'cap-lo', 'cap-up',
                                                'wacc', 'depreciation', 'reactance', 'difflimit', 'basevoltage'],
                                           {'Commodity': commodity, 'Site Out': site })
+                c_t.rename(columns={'basevoltage': 'base_voltage'}, inplace=True)
                 c_t.replace('inf', np.inf, inplace=True)
                 c_t = c_t.reorder_levels(['Site In', 'Site Out', 'Transmission', 'Commodity'])
                 c_transmission.append(c_t)

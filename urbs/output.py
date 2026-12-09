@@ -231,6 +231,9 @@ def get_timeseries(instance, stf, com, sites, timesteps=None):
                 # -0.01 to avoid numerical errors such as -0
                 minus_imported = imported[(imported < -0.01)]
                 minus_imported = -1 * minus_imported.swaplevel('sit', 'sit_')
+                # swaplevel moves the levels; keep the names in place so that the
+                # reversed flows line up with imported (pandas drops mismatched names)
+                minus_imported.index = minus_imported.index.set_names(imported.index.names)
                 imported = imported[imported >= 0]
                 imported = pd.concat([imported, minus_imported])
             imported = imported.loc[flow_timesteps].xs(
@@ -260,6 +263,9 @@ def get_timeseries(instance, stf, com, sites, timesteps=None):
                 # -0.01 to avoid numerical errors such as -0
                 minus_exported = exported[(exported < -0.01)]
                 minus_exported = -1 * minus_exported.swaplevel('sit', 'sit_')
+                # swaplevel moves the levels; keep the names in place so that the
+                # reversed flows line up with exported (pandas drops mismatched names)
+                minus_exported.index = minus_exported.index.set_names(exported.index.names)
                 exported = exported[exported >= 0]
                 exported = pd.concat([exported, minus_exported])
             exported = exported.loc[flow_timesteps].xs(
